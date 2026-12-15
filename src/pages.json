@@ -1,0 +1,59 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {}
+  },
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    },
+    {
+      "path": "pages/workbench/workbench",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    },
+    {
+      "path": "pages/monitor/monitor",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    },
+    {
+      "path": "pages/business/business",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    },
+    {
+      "path": "pages/ai-chat/ai-chat",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智造脉搏",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f2f5fa",
+    "app-plus": {
+      "background": "#f2f5fa"
+    }
+  }
+}

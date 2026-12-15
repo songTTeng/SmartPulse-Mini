@@ -1,0 +1,192 @@
+/* ============================================================
+ * 智造脉搏 Mini · 设计系统 V3（浅色高端）
+ * 珍珠白底 + 深蓝主色 + 香槟金点缀
+ * 所有页面共用此处的 token 与通用类，保证视觉一致
+ * ============================================================ */
+
+page {
+  /* 背景与层次 */
+  --bg: #f2f5fa;
+  --bg-grad: linear-gradient(180deg, #f8fafd, #f2f5fa 60%, #eef2f8);
+  --card: #ffffff;
+  --card-2: #fbfcfe;
+
+  /* 描边与高光 */
+  --brd: rgba(24, 48, 88, 0.08);
+  --brd-s: rgba(24, 48, 88, 0.13);
+  --hi: rgba(255, 255, 255, 0.95);
+
+  /* 文字 */
+  --txt: #15243d;
+  --dim: #5f718c;
+  --faint: #93a3b8;
+
+  /* 主题色 */
+  --navy: #16295c;
+  --blue: #2563eb;
+  --cyan: #0e9aa7;
+  --gold: #c8a45c;
+  --gold-l: #e8cf9a;
+  --green: #0f9d76;
+  --amber: #d97706;
+  --red: #e11d48;
+
+  /* 渐变 */
+  --grad: linear-gradient(135deg, #16295c, #2563eb 58%, #3b82f6);
+  --grad-dark: linear-gradient(135deg, #14285a, #1e40af 55%, #2b5bd7);
+  --grad-gold: linear-gradient(135deg, #c8a45c, #e8cf9a);
+
+  /* 阴影：分层柔阴影 */
+  --sh: 0 1px 3px rgba(21, 36, 61, 0.04), 0 8px 24px rgba(21, 36, 61, 0.07);
+  --sh-lg: 0 16px 36px rgba(22, 41, 92, 0.28);
+
+  background: var(--bg);
+  color: var(--txt);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+view, text, scroll-view, button, input {
+  box-sizing: border-box;
+}
+
+/* ---------- 页面根容器 ---------- */
+.page {
+  min-height: 100vh;
+  background: var(--bg-grad);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 状态栏占位：内容从安全区下方开始 */
+.status-bar {
+  height: var(--status-bar-height, 20px);
+  flex-shrink: 0;
+}
+
+.status-bar--light {
+  background: transparent;
+}
+
+/* 自定义导航栏 */
+.nav {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  flex-shrink: 0;
+}
+
+.nav__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 1rpx;
+}
+
+.nav__loc {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.nav__act {
+  display: flex;
+  align-items: center;
+  gap: 26rpx;
+}
+
+/* 内容滚动区 */
+.scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.scroll-y {
+  flex: 1;
+  height: 0;
+}
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  background: var(--card);
+  border: 1rpx solid var(--brd);
+  border-radius: 28rpx;
+  box-shadow: var(--sh);
+}
+
+/* ---------- 分区标题 ---------- */
+.sec-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30rpx 0 18rpx;
+}
+
+.sec-h__title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.sec-h__more {
+  font-size: 20rpx;
+  color: var(--blue);
+}
+
+/* ---------- 状态标签 ---------- */
+.tag {
+  font-size: 19rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 40rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tag--green  { color: var(--green); background: rgba(15, 157, 118, 0.10); }
+.tag--amber  { color: var(--amber); background: rgba(217, 119, 6, 0.10); }
+.tag--red    { color: var(--red);   background: rgba(225, 29, 72, 0.09); }
+.tag--blue   { color: var(--blue);  background: rgba(37, 99, 235, 0.10); }
+.tag--purple { color: #7c3aed;      background: rgba(124, 58, 237, 0.10); }
+.tag--gold   { color: #a67c2e;      background: rgba(200, 164, 92, 0.14); }
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  background: var(--grad-dark);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 24rpx;
+  box-shadow: 0 12px 24rpx rgba(22, 41, 92, 0.26);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* ---------- 数字字体 ---------- */
+.num {
+  font-family: "DIN Alternate", "Bahnschrift", "Segoe UI", sans-serif;
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 通用 flex 工具 ---------- */
+.row { display: flex; flex-direction: row; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.between { justify-content: space-between; }
+.center { justify-content: center; align-items: center; }
+.flex1 { flex: 1; }
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
