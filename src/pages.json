@@ -45,6 +45,13 @@
         "navigationStyle": "custom",
         "backgroundColor": "#f2f5fa"
       }
+    },
+    {
+      "path": "pages/upload/upload",
+      "style": {
+        "navigationStyle": "custom",
+        "backgroundColor": "#f2f5fa"
+      }
     }
   ],
   "globalStyle": {

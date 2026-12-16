@@ -1,7 +1,7 @@
 import { createSSRApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
-import './styles.css'
+import './styles.scss'
 
 export function createApp() {
   const app = createSSRApp(App)

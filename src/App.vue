@@ -15,6 +15,6 @@ onHide(() => {
 })
 </script>
 
-<style>
-/* 全局样式在 styles.css 中统一维护 */
+<style lang="scss">
+/* 全局样式在 styles.scss 中统一维护 */
 </style>

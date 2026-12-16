@@ -1,5 +1,5 @@
 <template>
-  <view class="page">
+  <view class="page page--fixed">
     <view class="status-bar"></view>
 
     <view class="nav">
@@ -109,143 +109,115 @@ const alertTag = (level: string) =>
   level === 'serious' ? 'red' : level === 'warn' ? 'amber' : 'blue'
 </script>
 
-<style scoped>
-.body { padding: 0 30rpx 160rpx; }
-.nav-icon { width: 38rpx; height: 38rpx; }
+<style lang="scss" scoped>
+.page {
+  /* 逐层嵌套：.nav > .nav-icon；.ring-wrap > .big-ring/.stats；.alert/.list > 行内元素 */
+  .nav {
+    .nav__act {
+      .nav-icon { width: 38rpx; height: 38rpx; }
+    }
+  }
 
-.ring-wrap {
-  display: flex;
-  align-items: center;
-  gap: 30rpx;
-  padding: 30rpx;
-  margin-top: 8rpx;
-}
-.big-ring {
-  width: 168rpx;
-  height: 168rpx;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.big-ring__inner {
-  width: 132rpx;
-  height: 132rpx;
-  border-radius: 50%;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.big-ring__num {
-  font-size: 46rpx;
-  font-weight: 700;
-  color: #15243d;
-  line-height: 1;
-}
-.big-ring__label {
-  font-size: 17rpx;
-  color: #5f718c;
-  margin-top: 6rpx;
-}
-.stats {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20rpx 12rpx;
-}
-.stats__label {
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  font-size: 21rpx;
-  color: #5f718c;
-}
-.sq { width: 14rpx; height: 14rpx; border-radius: 4rpx; }
-.stats__num {
-  font-size: 34rpx;
-  font-weight: 700;
-  color: #15243d;
-  display: block;
-  margin-top: 4rpx;
-}
+  .body {
+    padding: 0 30rpx 160rpx;
 
-.chart { padding: 26rpx; }
-.chart__head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 21rpx;
-  color: #5f718c;
-  margin-bottom: 12rpx;
-}
-.chart__val { color: #2563eb; font-weight: 600; }
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      padding: 30rpx;
+      margin-top: 8rpx;
 
-.alert {
-  display: flex;
-  align-items: flex-start;
-  gap: 20rpx;
-  padding: 22rpx 24rpx;
-  margin-bottom: 18rpx;
-  position: relative;
-  overflow: hidden;
-}
-.alert__bar {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 6rpx;
-}
-.alert__main { flex: 1; }
-.alert__title {
-  display: block;
-  font-size: 23rpx;
-  font-weight: 600;
-  color: #15243d;
-}
-.alert__detail {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 19rpx;
-  color: #5f718c;
-}
+      .big-ring {
+        width: 168rpx; height: 168rpx; border-radius: 50%; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
 
-.list { padding: 4rpx 0; }
-.list__item {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 22rpx 26rpx;
-  border-bottom: 1rpx solid rgba(24, 48, 88, 0.06);
-}
-.list__item:last-child { border-bottom: none; }
-.list__ic {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 20rpx;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(37, 99, 235, 0.08);
-}
-.list__img { width: 32rpx; height: 32rpx; }
-.list__main { flex: 1; min-width: 0; }
-.list__title {
-  display: block;
-  font-size: 24rpx;
-  font-weight: 600;
-  color: #15243d;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.list__sub {
-  display: block;
-  margin-top: 6rpx;
-  font-size: 19rpx;
-  color: #93a3b8;
+        .big-ring__inner {
+          width: 132rpx; height: 132rpx; border-radius: 50%; background: #ffffff;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .big-ring__num { font-size: 46rpx; font-weight: 700; color: #15243d; line-height: 1; }
+        .big-ring__label { font-size: 17rpx; color: #5f718c; margin-top: 6rpx; }
+      }
+
+      /* 原 gap:30rpx —— 由右侧统计区左边距承担 */
+      > .stats { margin-left: 30rpx; }
+
+      .stats {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: -10rpx -6rpx; /* 原 gap:20rpx 12rpx —— 负 margin + 子项 margin */
+
+        .stats__cell { margin: 10rpx 6rpx; }
+
+        .stats__label {
+          display: flex; align-items: center; font-size: 21rpx; color: #5f718c;
+
+          /* 原 gap:10rpx —— 由色块右边距承担 */
+          .sq { width: 14rpx; height: 14rpx; border-radius: 4rpx; margin-right: 10rpx; }
+        }
+
+        .stats__num { font-size: 34rpx; font-weight: 700; color: #15243d; display: block; margin-top: 4rpx; }
+      }
+    }
+
+    .chart {
+      padding: 26rpx;
+
+      .chart__head {
+        display: flex; justify-content: space-between; font-size: 21rpx; color: #5f718c; margin-bottom: 12rpx;
+        .chart__val { color: #2563eb; font-weight: 600; }
+      }
+    }
+
+    .alert {
+      display: flex; align-items: flex-start;
+      padding: 22rpx 24rpx; margin-bottom: 18rpx; position: relative; overflow: hidden;
+
+      /* 原 gap:20rpx —— bar 为绝对定位不参与 flex 间距，间距由 tag 左边距承担 */
+      .alert__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6rpx; }
+
+      .alert__main {
+        flex: 1;
+        .alert__title { display: block; font-size: 23rpx; font-weight: 600; color: #15243d; }
+        .alert__detail { display: block; margin-top: 8rpx; font-size: 19rpx; color: #5f718c; }
+      }
+
+      .tag { margin-left: 20rpx; }
+    }
+
+    .list {
+      padding: 4rpx 0;
+
+      .list__item {
+        display: flex; align-items: center;
+        padding: 22rpx 26rpx; border-bottom: 1rpx solid rgba(24, 48, 88, 0.06);
+
+        &:last-child { border-bottom: none; }
+
+        /* 原 gap:20rpx —— 由图标右、标签左边距承担 */
+        .list__ic {
+          width: 64rpx; height: 64rpx; border-radius: 20rpx; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+          background: rgba(37, 99, 235, 0.08);
+          margin-right: 20rpx;
+
+          .list__img { width: 32rpx; height: 32rpx; }
+        }
+
+        .list__main {
+          flex: 1; min-width: 0;
+          .list__title {
+            display: block; font-size: 24rpx; font-weight: 600; color: #15243d;
+            overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+          }
+          .list__sub { display: block; margin-top: 6rpx; font-size: 19rpx; color: #93a3b8; }
+        }
+
+        .tag { margin-left: 20rpx; }
+      }
+    }
+  }
 }
 </style>

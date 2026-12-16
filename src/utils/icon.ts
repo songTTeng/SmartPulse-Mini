@@ -30,6 +30,16 @@ const paths: Record<string, string> = {
   doc: '<path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/>',
   trace: '<path d="M5 3h6v6H5zM13 9h6v6h-6zM5 15h6v6H5zM11 6h2a1 1 0 0 1 1 1v2M11 18h2a1 1 0 0 0 1-1v-2"/>',
   warn: '<path d="M12 3 2 20h20zM12 9v5M12 17h.01"/>',
+  // 文件上传相关
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  rotate: '<path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  check: '<path d="m5 13 4 4L19 7"/>',
+  cloud: '<path d="M6 18a4 4 0 0 1 .5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17 18z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
 }
 
 export function icon(name: keyof typeof paths | string, color: string = STROKE, filled = false): string {

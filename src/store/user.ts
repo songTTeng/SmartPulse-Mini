@@ -1,21 +1,12 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
-import { getToken, clearToken } from '@/api/request'
+import { clearToken } from '@/api/request'
 
+/** 用户态：当前原型只用于退出登录，后续有真实用户数据再在此扩展 */
 export const useUserStore = defineStore('user', () => {
-  const token = ref<string>(getToken())
-  const name = ref<string>('宋腾')
-  const role = ref<string>('生产主管')
-
-  function setTokenValue(value: string) {
-    token.value = value
-  }
-
   function logout() {
     clearToken()
-    token.value = ''
     uni.reLaunch({ url: '/pages/login/login' })
   }
 
-  return { token, name, role, setTokenValue, logout }
+  return { logout }
 })

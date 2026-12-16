@@ -8,6 +8,9 @@ import * as mock from './mock'
 
 export const USE_MOCK = true
 
+/** 分页组件约定的取数参数，导出供页面 loader 标注类型 */
+export interface PageParams { page: number; pageSize: number }
+
 export const api = {
   login: async (username: string, password: string) => {
     if (USE_MOCK) {
@@ -24,19 +27,20 @@ export const api = {
     return res
   },
 
-  overview: () => (USE_MOCK ? Promise.resolve(mock.overview) : request({ url: '/dashboard/overview' })),
-  kpis: () => (USE_MOCK ? Promise.resolve(mock.kpis) : request({ url: '/dashboard/kpis' })),
-  todos: () => (USE_MOCK ? Promise.resolve(mock.todos) : request({ url: '/dashboard/todos' })),
-  deviceStats: () => (USE_MOCK ? Promise.resolve(mock.deviceStats) : request({ url: '/devices/stats' })),
-  throughput: () => (USE_MOCK ? Promise.resolve(mock.throughput) : request({ url: '/devices/throughput' })),
-  alerts: () => (USE_MOCK ? Promise.resolve(mock.alerts) : request({ url: '/devices/alerts' })),
-  devices: () => (USE_MOCK ? Promise.resolve(mock.devices) : request({ url: '/devices' })),
-  workOrders: () => (USE_MOCK ? Promise.resolve(mock.workOrders) : request({ url: '/work-orders' })),
-  profile: () => (USE_MOCK ? Promise.resolve(mock.profile) : request({ url: '/user/profile' })),
+  /** 工单分页：status 传 'all' 表示不筛选，供 PagedList 的 loader 使用 */
+  workOrderPage: (page: number, pageSize: number, status: string): Promise<{ list: any[]; total: number }> => {
+    if (USE_MOCK) {
+      const pool = status === 'all'
+        ? mock.workOrderPool
+        : mock.workOrderPool.filter((o) => o.status === status)
+      const list = pool.slice((page - 1) * pageSize, page * pageSize)
+      return Promise.resolve({ list, total: pool.length })
+    }
+    return request({ url: '/work-orders', data: { page, pageSize, status } })
+  },
+
   aiChat: (question: string): Promise<{ answer: string }> =>
     USE_MOCK
       ? Promise.resolve({ answer: mock.mockAiReply(question) })
       : request<{ answer: string }>({ url: '/agent/chat', method: 'POST', data: { question } }),
 }
-
-export { clearToken } from './request'

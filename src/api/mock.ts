@@ -9,7 +9,6 @@ export interface KpiItem {
   value: string
   unit: string
   delta: string
-  up: boolean
   color: string
   icon: string
   spark: number[]
@@ -47,20 +46,17 @@ export interface DeviceItem {
 export const overview = {
   factory: '一号工厂 · 装配车间',
   user: '宋腾',
-  role: '生产主管',
   date: '2026年12月15日 星期二',
   greeting: '产线运行平稳',
   output: 12480,
-  outputChange: '+8.2%',
-  achieve: 92,
 }
 
 /** 工作台 KPI */
 export const kpis: KpiItem[] = [
-  { key: 'online', label: '设备在线率', value: '96.2', unit: '%', delta: '↑ 1.4%', up: true, color: '#2563eb', icon: 'monitor', spark: [13, 10, 12, 6, 8, 3, 5] },
-  { key: 'order', label: '工单完成率', value: '87', unit: '%', delta: '↑ 3.1%', up: true, color: '#0e9aa7', icon: 'doc', spark: [12, 13, 8, 10, 5, 6, 2] },
-  { key: 'energy', label: '综合能耗', value: '3,420', unit: 'kWh', delta: '↓ 2.6%', up: true, color: '#d97706', icon: 'energy', spark: [4, 6, 5, 9, 8, 12, 11] },
-  { key: 'quality', label: '一次合格率', value: '98.6', unit: '%', delta: '↑ 0.5%', up: true, color: '#0f9d76', icon: 'quality', spark: [11, 9, 10, 7, 6, 4, 3] },
+  { key: 'online', label: '设备在线率', value: '96.2', unit: '%', delta: '↑ 1.4%', color: '#2563eb', icon: 'monitor', spark: [13, 10, 12, 6, 8, 3, 5] },
+  { key: 'order', label: '工单完成率', value: '87', unit: '%', delta: '↑ 3.1%', color: '#0e9aa7', icon: 'doc', spark: [12, 13, 8, 10, 5, 6, 2] },
+  { key: 'energy', label: '综合能耗', value: '3,420', unit: 'kWh', delta: '↓ 2.6%', color: '#d97706', icon: 'energy', spark: [4, 6, 5, 9, 8, 12, 11] },
+  { key: 'quality', label: '一次合格率', value: '98.6', unit: '%', delta: '↑ 0.5%', color: '#0f9d76', icon: 'quality', spark: [11, 9, 10, 7, 6, 4, 3] },
 ]
 
 /** 快捷入口 */
@@ -119,6 +115,15 @@ export const workOrders: WorkOrder[] = [
   { id: 'WO-20261214-042', name: '批次 A2612 终检复检', type: '质量检验 · 负责人 王质检', time: '昨天 16:40', status: 'pending', statusText: '待处理', progress: 10 },
   { id: 'WO-20261214-031', name: '注塑机 2# 模具更换', type: '设备维修 · 负责人 张工', time: '昨天 09:15', status: 'done', statusText: '已完成', progress: 100 },
 ]
+
+/**
+ * 分页演示用的工单池：以 4 种状态模板循环生成 48 条，供列表组件触底加载。
+ * 切换 USE_MOCK 后，这一整段由真实 /workorders?page&pageSize 接口替代。
+ */
+export const workOrderPool: WorkOrder[] = Array.from({ length: 48 }, (_, i) => {
+  const tpl = workOrders[i % workOrders.length]
+  return { ...tpl, id: `WO-${String(20261200 + i).padStart(8, '0')}` }
+})
 
 /** 个人中心 */
 export const profile = {
